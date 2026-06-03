@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Twilight / blue-hour sky -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#070b20"/>
+      <stop offset="30%" stop-color="#141236"/>
+      <stop offset="55%" stop-color="#241d4e"/>
+      <stop offset="74%" stop-color="#3a2c66"/>
+      <stop offset="88%" stop-color="#4a3a72"/>
+      <stop offset="100%" stop-color="#33285c"/>
+    </linearGradient>
+
+    <!-- Volumetric blue-hour glow near the horizon -->
+    <radialGradient id="glow" cx="58%" cy="64%" r="46%">
+      <stop offset="0%"  stop-color="#9fb8ff" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#8a7fe0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#8a7fe0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmGlow" cx="60%" cy="66%" r="30%">
+      <stop offset="0%"  stop-color="#ffc4d6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffc4d6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="30%" cy="40%" r="40%">
+      <stop offset="0%"  stop-color="#6fe0ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6fe0ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Mountain layers, back → front -->
+    <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a5398"/>
+      <stop offset="100%" stop-color="#3b3570"/>
+    </linearGradient>
+    <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3168"/>
+      <stop offset="100%" stop-color="#251f4a"/>
+    </linearGradient>
+    <linearGradient id="mPeak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2456"/>
+      <stop offset="55%" stop-color="#1c1740"/>
+      <stop offset="100%" stop-color="#120f30"/>
+    </linearGradient>
+    <linearGradient id="mFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171231"/>
+      <stop offset="100%" stop-color="#0b0820"/>
+    </linearGradient>
+
+    <!-- Lake / reflection -->
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#3a2f64"/>
+      <stop offset="20%" stop-color="#2b2452"/>
+      <stop offset="100%" stop-color="#100c28"/>
+    </linearGradient>
+    <linearGradient id="lakeSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#a9c0ff" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#a9c0ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="reflBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- Sky + glows -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#cyanGlow)"/>
+  <ellipse cx="1120" cy="660" rx="900" ry="520" fill="url(#glow)"/>
+  <ellipse cx="1160" cy="690" rx="520" ry="320" fill="url(#warmGlow)"/>
+  <!-- soft moon -->
+  <circle cx="1280" cy="300" r="46" fill="#dfe6ff" opacity="0.5" filter="url(#soft)"/>
+  <circle cx="1280" cy="300" r="30" fill="#eef2ff" opacity="0.65"/>
+
+  <!-- Far range (hazy) -->
+  <path d="M0,648 L180,560 L360,604 L560,520 L780,576 L1000,500 L1240,572 L1480,512 L1720,584 L1920,548 L1920,700 L0,700 Z"
+        fill="url(#mFar)" opacity="0.55"/>
+
+  <!-- Mid range -->
+  <path d="M0,700 L0,612 L240,548 L470,592 L720,470 L940,560 L1180,486 L1430,560 L1680,500 L1920,572 L1920,720 L0,720 Z"
+        fill="url(#mMid)" opacity="0.85"/>
+
+  <!-- Central massif (large peak) -->
+  <path d="M-40,720 L260,560 L520,500 L760,392 L968,236 L1170,402 L1410,470 L1680,540 L1980,600 L1980,720 Z"
+        fill="url(#mPeak)"/>
+  <!-- subtle snow/ridge light on the central peak -->
+  <path d="M968,236 L1040,300 L1004,318 L1052,360 L1006,372 L1170,402 L968,236 Z" fill="#c9d2ff" opacity="0.10"/>
+  <path d="M968,236 L900,300 L936,316 L892,356 L936,372 L760,392 L968,236 Z" fill="#9aa6e6" opacity="0.10"/>
+
+  <!-- Front ridges (frame the foreground) -->
+  <path d="M0,720 L0,640 L320,556 L640,640 L900,560 L1200,648 L1520,580 L1920,656 L1920,720 Z"
+        fill="url(#mFront)" opacity="0.96"/>
+
+  <!-- Fog / mist bands between layers -->
+  <ellipse cx="700" cy="560" rx="760" ry="46" fill="#dfe3ff" opacity="0.10" filter="url(#fog)"/>
+  <ellipse cx="1300" cy="600" rx="720" ry="40" fill="#eef0ff" opacity="0.12" filter="url(#fog)"/>
+  <ellipse cx="980" cy="636" rx="1100" ry="48" fill="#ffffff" opacity="0.10" filter="url(#fog)"/>
+
+  <!-- Lake -->
+  <rect x="0" y="700" width="1920" height="380" fill="url(#lake)"/>
+  <rect x="0" y="700" width="1920" height="150" fill="url(#lakeSheen)"/>
+
+  <!-- Reflected central peak (compressed, blurred, faint) -->
+  <g opacity="0.22" filter="url(#reflBlur)" transform="translate(0,1400) scale(1,-0.55)">
+    <path d="M-40,720 L260,560 L520,500 L760,392 L968,236 L1170,402 L1410,470 L1680,540 L1980,600 L1980,720 Z" fill="#5a5398"/>
+  </g>
+  <!-- horizon mist over the waterline -->
+  <ellipse cx="960" cy="704" rx="1200" ry="26" fill="#eef0ff" opacity="0.16" filter="url(#fog)"/>
+
+  <!-- horizontal ripple highlights on the water -->
+  <g fill="#bcccff" opacity="0.10">
+    <rect x="380" y="772" width="380" height="2"/>
+    <rect x="980" y="812" width="520" height="2"/>
+    <rect x="240" y="864" width="300" height="2"/>
+    <rect x="1180" y="900" width="420" height="2"/>
+  </g>
+
+  <!-- Gentle vignette for depth -->
+  <radialGradient id="vig" cx="50%" cy="46%" r="75%">
+    <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#05030f" stop-opacity="0.45"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
